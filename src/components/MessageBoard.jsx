@@ -1,4 +1,26 @@
+import { useState } from "react";
+
 function MessageBoard() {
+  const [messages, setMessages] = useState([]);
+  const [messageText, setMessageText] = useState("");
+
+  const handleMessageTextChange = (event) => {
+    setMessageText(event.target.value);
+  };
+
+  const handleSubmitMessage = (event) => {
+    event.preventDefault();
+    const newMessage = [...messages, messageText];
+    setMessages(newMessage);
+    setMessageText("");
+  };
+
+  const deleteMessage = (messageIndex) => {
+    const newMessage = [...messages];
+    newMessage.splice(messageIndex, 1);
+    setMessages(newMessage);
+  };
+
   return (
     <div className="app-wrapper">
       <h1 class="app-title">Message board</h1>
@@ -9,15 +31,29 @@ function MessageBoard() {
             name="message-text"
             type="text"
             placeholder="Enter message here"
+            onChange={handleMessageTextChange}
+            value={messageText}
           />
         </label>
-        <button className="submit-message-button">Submit</button>
+        <button
+          className="submit-message-button"
+          onClick={handleSubmitMessage}
+        >
+          Submit
+        </button>
       </div>
       <div class="board">
-        <div className="message">
-          <h1>Hello all ! This is first message.</h1>
-          <button className="delete-button">x</button>
-        </div>
+        {messages.map((message, index) => (
+          <div className="message" key={index}>
+            <h1>{message}</h1>
+            <button
+              className="delete-button"
+              onClick={() => deleteMessage(index)}
+            >
+              x
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );
